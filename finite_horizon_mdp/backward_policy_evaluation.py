@@ -1,4 +1,4 @@
-"""Backward policy evaluation for a finite-horizon Markov decision process."""
+"""Algorithm I: backward evaluation of a fixed finite-horizon policy."""
 
 
 def backward_policy_evaluation(
@@ -20,7 +20,6 @@ def backward_policy_evaluation(
     V = [{} for _ in range(H + 1)]
     V[H] = {s: 0.0 for s in S_terminal}
 
-    # Work backward: H, H - 1, ..., 1.
     for h in range(H - 1, -1, -1):
         for s, a in pi[h].items():
             expected_next_V = sum(
@@ -30,7 +29,7 @@ def backward_policy_evaluation(
 
             if debug:
                 print(
-                    f"V_{h + 1}({s}) [a={a}] = "
+                    f"V_{h + 1}^pi({s}) [a={a}] = "
                     f"r {r[h][s][a]} + E[V_next] {expected_next_V} = {V[h][s]}"
                 )
 

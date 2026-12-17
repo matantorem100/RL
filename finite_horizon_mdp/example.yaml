@@ -1,4 +1,4 @@
-# Set this to false if you only want the final values.
+# Set this to false if you only want the final values and policies.
 debug: true
 
 S_terminal:
@@ -40,10 +40,9 @@ r:
     s_steady:
       a_finish: 4.0
 
-# pi[h][s] = a is the fixed policy being evaluated.
-# Change a_risky to a_safe below to evaluate the other first-stage action.
+# pi[h][s] = a is the fixed policy used only by Algorithm I.
 pi:
-  # Stage 1
+  # Stage 1: deliberately choose the lower-value action for comparison.
   - s_start: a_risky
 
   # Stage 2

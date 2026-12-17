@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "A clear finite-horizon backward policy evaluation implementation"
 requires-python = ">=3.10"
 
+[project.scripts]
+bpe = "backward_policy_evaluation.cli:main"
+
 [tool.setuptools.packages.find]
 include = ["backward_policy_evaluation*"]
 

@@ -12,13 +12,13 @@ with example_file.open(encoding="utf-8") as file:
     example = yaml.safe_load(file)
 
 values = backward_policy_evaluation(
-    transitions=example["transitions"],
-    rewards=example["rewards"],
-    policy=example["policy"],
-    terminal_states=example["terminal_states"],
+    P=example["P"],
+    r=example["r"],
+    pi=example["pi"],
+    S_terminal=example["S_terminal"],
     debug=example["debug"],
 )
 
-print("\nValues:")
-for stage, stage_values in enumerate(values, start=1):
-    print(f"stage {stage}: {stage_values}")
+print("\nV^pi:")
+for h, V_h in enumerate(values, start=1):
+    print(f"V_{h}: {V_h}")

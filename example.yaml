@@ -1,52 +1,52 @@
 # Set this to false if you only want the final values.
 debug: true
 
-terminal_states:
-  - terminal
+S_terminal:
+  - s_terminal
 
-# transitions[stage][state][action] contains the next-state probabilities.
-transitions:
+# P[h][s][a][s_next] = p
+P:
   # Stage 1
-  - start:
-      risky:
-        success: 0.5
-        failure: 0.5
-      safe:
-        steady: 1.0
+  - s_start:
+      a_risky:
+        s_success: 0.5
+        s_failure: 0.5
+      a_safe:
+        s_steady: 1.0
 
   # Stage 2
-  - success:
-      finish:
-        terminal: 1.0
-    failure:
-      finish:
-        terminal: 1.0
-    steady:
-      finish:
-        terminal: 1.0
+  - s_success:
+      a_finish:
+        s_terminal: 1.0
+    s_failure:
+      a_finish:
+        s_terminal: 1.0
+    s_steady:
+      a_finish:
+        s_terminal: 1.0
 
-# rewards[stage][state][action] is the immediate reward.
-rewards:
+# r[h][s][a] is the immediate reward.
+r:
   # Stage 1
-  - start:
-      risky: 0.0
-      safe: 1.0
+  - s_start:
+      a_risky: 0.0
+      a_safe: 1.0
 
   # Stage 2
-  - success:
-      finish: 12.0
-    failure:
-      finish: -5.0
-    steady:
-      finish: 4.0
+  - s_success:
+      a_finish: 12.0
+    s_failure:
+      a_finish: -5.0
+    s_steady:
+      a_finish: 4.0
 
-# The fixed policy being evaluated.
-# Change risky to safe below to evaluate the other first-stage action.
-policy:
+# pi[h][s] = a is the fixed policy being evaluated.
+# Change a_risky to a_safe below to evaluate the other first-stage action.
+pi:
   # Stage 1
-  - start: risky
+  - s_start: a_risky
 
   # Stage 2
-  - success: finish
-    failure: finish
-    steady: finish
+  - s_success: a_finish
+    s_failure: a_finish
+    s_steady: a_finish

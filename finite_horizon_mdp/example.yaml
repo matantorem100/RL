@@ -1,51 +1,97 @@
-# Set this to false if you only want the final values and policies.
+# Naming convention:
+#   s_ij = state i at stage j
+#   a_ij = list of actions available at state i, stage j
+
+# Set this to false to print only the final values and policies.
 debug: true
 
-S_terminal:
-  - s_terminal
+# S[j - 1] is the list of states at stage j.
+# The last list is the terminal stage H + 1.
+S:
+  - [s_01]
+  - [s_02, s_12, s_22]
+  - [s_03, s_13, s_23]
+  - [s_04]
+
+# Each a_ij is a list because a state can have several available actions.
+A:
+  a_01: [risky, safe]
+  a_02: [continue]
+  a_12: [continue]
+  a_22: [continue]
+  a_03: [finish]
+  a_13: [finish]
+  a_23: [finish, wait]
 
 # P[h][s][a][s_next] = p
 P:
   # Stage 1
-  - s_start:
-      a_risky:
-        s_success: 0.5
-        s_failure: 0.5
-      a_safe:
-        s_steady: 1.0
+  - s_01:
+      risky:
+        s_02: 0.5
+        s_12: 0.5
+      safe:
+        s_22: 1.0
 
   # Stage 2
-  - s_success:
-      a_finish:
-        s_terminal: 1.0
-    s_failure:
-      a_finish:
-        s_terminal: 1.0
-    s_steady:
-      a_finish:
-        s_terminal: 1.0
+  - s_02:
+      continue:
+        s_03: 1.0
+    s_12:
+      continue:
+        s_13: 1.0
+    s_22:
+      continue:
+        s_23: 1.0
+
+  # Stage 3
+  - s_03:
+      finish:
+        s_04: 1.0
+    s_13:
+      finish:
+        s_04: 1.0
+    s_23:
+      finish:
+        s_04: 1.0
+      wait:
+        s_04: 1.0
 
 # r[h][s][a] is the immediate reward.
 r:
   # Stage 1
-  - s_start:
-      a_risky: 0.0
-      a_safe: 1.0
+  - s_01:
+      risky: 0.0
+      safe: 1.0
 
   # Stage 2
-  - s_success:
-      a_finish: 12.0
-    s_failure:
-      a_finish: -5.0
-    s_steady:
-      a_finish: 4.0
+  - s_02:
+      continue: 0.0
+    s_12:
+      continue: 0.0
+    s_22:
+      continue: 0.0
+
+  # Stage 3
+  - s_03:
+      finish: 12.0
+    s_13:
+      finish: -5.0
+    s_23:
+      finish: 4.0
+      wait: 6.0
 
 # pi[h][s] = a is the fixed policy used only by Algorithm I.
 pi:
   # Stage 1: deliberately choose the lower-value action for comparison.
-  - s_start: a_risky
+  - s_01: risky
 
   # Stage 2
-  - s_success: a_finish
-    s_failure: a_finish
-    s_steady: a_finish
+  - s_02: continue
+    s_12: continue
+    s_22: continue
+
+  # Stage 3: deliberately choose finish instead of wait at s_23.
+  - s_03: finish
+    s_13: finish
+    s_23: finish

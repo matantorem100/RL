@@ -27,18 +27,11 @@ def backward_optimal_planning(
             action_list_name = s.replace("s_", "a_", 1)
 
             for a in A[action_list_name]:
-                expected_next_V = sum(
-                    p * V_star[h + 1][s_next]
-                    for s_next, p in P[h][s][a].items()
-                )
+                expected_next_V = sum(p * V_star[h + 1][s_next] for s_next, p in P[h][s][a].items())
                 Q_star[a] = r[h][s][a] + expected_next_V
 
                 if debug:
-                    print(
-                        f"Q_{h + 1}^*({s}, {a}) = "
-                        f"r {r[h][s][a]} + E[V_next^*] {expected_next_V} "
-                        f"= {Q_star[a]}"
-                    )
+                    print(f"Q_{h + 1}^*({s}, {a}) = "f"r {r[h][s][a]} + E[V_next^*] {expected_next_V} "f"= {Q_star[a]}")
 
             if not Q_star:
                 raise ValueError(f"stage {h + 1}, state {s} has no actions")
@@ -49,9 +42,6 @@ def backward_optimal_planning(
             pi_star[h][s] = a_star
 
             if debug:
-                print(
-                    f"V_{h + 1}^*({s}) = {V_star[h][s]}, "
-                    f"pi_{h + 1}^*({s}) = {a_star}\n"
-                )
+                print(f"V_{h + 1}^*({s}) = {V_star[h][s]}, "f"pi_{h + 1}^*({s}) = {a_star}\n")
 
     return V_star, pi_star

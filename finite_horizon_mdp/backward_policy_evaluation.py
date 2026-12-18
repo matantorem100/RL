@@ -29,15 +29,10 @@ def backward_policy_evaluation(
             if a not in A[action_list_name]:
                 raise ValueError(f"{a} is not available in {action_list_name}")
 
-            expected_next_V = sum(
-                p * V[h + 1][s_next] for s_next, p in P[h][s][a].items()
-            )
+            expected_next_V = sum(p * V[h + 1][s_next] for s_next, p in P[h][s][a].items())
             V[h][s] = r[h][s][a] + expected_next_V
 
             if debug:
-                print(
-                    f"V_{h + 1}^pi({s}) [a={a}] = "
-                    f"r {r[h][s][a]} + E[V_next] {expected_next_V} = {V[h][s]}"
-                )
+                print(f"V_{h + 1}^pi({s}) [a={a}] = "f"r {r[h][s][a]} + E[V_next] {expected_next_V} = {V[h][s]}")
 
     return V

@@ -95,3 +95,59 @@ pi:
   - s_03: finish
     s_13: finish
     s_23: finish
+
+# Reward confidence intervals: C_r[h][s][a] = [lower, upper].
+# All rewards are known exactly in this example.
+C_r:
+  - s_01:
+      risky: [0.0, 0.0]
+      safe: [1.0, 1.0]
+
+  - s_02:
+      continue: [0.0, 0.0]
+    s_12:
+      continue: [0.0, 0.0]
+    s_22:
+      continue: [0.0, 0.0]
+
+  - s_03:
+      finish: [12.0, 12.0]
+    s_13:
+      finish: [-5.0, -5.0]
+    s_23:
+      finish: [4.0, 4.0]
+      wait: [6.0, 6.0]
+
+# Transition confidence intervals:
+# C_P[h][s][a][s_next] = [lower_probability, upper_probability].
+# Omitted next states have probability zero. The risky success probability is
+# completely unknown, while every other transition is known exactly.
+C_P:
+  - s_01:
+      risky:
+        s_02: [0.0, 1.0]
+        s_12: [0.0, 1.0]
+      safe:
+        s_22: [1.0, 1.0]
+
+  - s_02:
+      continue:
+        s_03: [1.0, 1.0]
+    s_12:
+      continue:
+        s_13: [1.0, 1.0]
+    s_22:
+      continue:
+        s_23: [1.0, 1.0]
+
+  - s_03:
+      finish:
+        s_04: [1.0, 1.0]
+    s_13:
+      finish:
+        s_04: [1.0, 1.0]
+    s_23:
+      finish:
+        s_04: [1.0, 1.0]
+      wait:
+        s_04: [1.0, 1.0]

@@ -8,17 +8,21 @@ optimistic-learning pipeline used when transitions and rewards are unknown.
 
 ```text
 MDP/
-├── backward/                         # Known MDP baselines
+├── backward_calculations/            # Known-MDP dynamic programming
 │   ├── backward_value_function_calculation.py
 │   ├── backward_best_policy_calculation.py
 │   └── example.yaml
-└── optimistic_learning/              # Unknown MDP learning problem
-    ├── transition_and_reward_estimation.py
-    ├── confidence_set_planning.py    # Algorithm A
-    ├── bonus_based_planning.py       # Algorithm B
-    └── examples/
-        ├── confidence_set_example.yaml
-        └── bonus_example.yaml
+├── mdp_optimistic_learning/          # Unknown-MDP learning problem
+│   ├── transition_and_reward_estimation.py
+│   ├── confidence_set_planning.py    # Algorithm A
+│   ├── bonus_based_planning.py       # Algorithm B
+│   └── examples/
+│       ├── confidence_set_example.yaml
+│       └── bonus_example.yaml
+└── mdp_policy_optimization/          # Known-MDP iterative optimization
+    ├── natural_policy_gradient.py    # NPG
+    ├── example.yaml
+    └── README.md
 ```
 
 ## How the optimistic-learning components fit together
@@ -46,14 +50,14 @@ its empirical model and visit counts.
 
 ## Known-MDP baselines
 
-`MDP/backward` contains:
+`MDP/backward_calculations` contains:
 
 - Backward evaluation of a supplied policy.
 - Bellman-optimal backward planning when `P` and `r` are known.
 
 ## Optimistic learning
 
-`MDP/optimistic_learning` contains:
+`MDP/mdp_optimistic_learning` contains:
 
 - Pooled transition/reward estimation across policies.
 - Algorithm A: explicit optimization over plausible local models.
@@ -62,6 +66,14 @@ its empirical model and visit counts.
 Algorithm B assumes rewards in `[0,1]` because it clips each backup to the
 maximum achievable remaining reward. Both confidence constructions are kept
 replaceable so future research can use theorem-specific bounds.
+
+## Policy optimization
+
+`MDP/mdp_policy_optimization` contains iterative methods for optimizing a
+stochastic policy in a known MDP. Tabular Natural Policy Gradient alternates
+between backward evaluation of `Q^pi` and a normalized exponential policy
+update. Its implementation keeps probabilities in log space for numerical
+stability.
 
 ## Notation
 
@@ -76,6 +88,7 @@ replaceable so future research can use theorem-specific bounds.
 .venv/bin/python run_estimation_example.py
 .venv/bin/python run_optimistic_example.py
 .venv/bin/python run_bonus_example.py
+.venv/bin/python run_npg_example.py
 ```
 
 The default Hoeffding intervals are educational fixed-sample bounds, not a

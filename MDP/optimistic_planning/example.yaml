@@ -1,0 +1,43 @@
+# Algorithm B assumes rewards in [0,1].
+debug: true
+delta: 0.05
+
+S:
+  - [s_01]
+  - [s_02, s_12]
+  - [s_03]
+
+A:
+  a_01: [risky, safe]
+  a_02: [finish]
+  a_12: [finish]
+
+# Empirical transition estimates.
+P_hat:
+  - s_01:
+      risky: {s_02: 0.5, s_12: 0.5}
+      safe: {s_02: 0.0, s_12: 1.0}
+  - s_02:
+      finish: {s_03: 1.0}
+    s_12:
+      finish: {s_03: 1.0}
+
+# Empirical mean rewards.
+r_hat:
+  - s_01:
+      risky: 0.0
+      safe: 0.4
+  - s_02:
+      finish: 1.0
+    s_12:
+      finish: 0.2
+
+# Visit counts N_h(s,a).
+N:
+  - s_01:
+      risky: 10
+      safe: 200
+  - s_02:
+      finish: 200
+    s_12:
+      finish: 200

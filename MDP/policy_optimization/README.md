@@ -1,4 +1,4 @@
-# MDP Policy Optimization
+# Policy Optimization
 
 This folder contains iterative policy-optimization methods for known
 finite-horizon MDPs.
@@ -7,6 +7,6 @@ finite-horizon MDPs.
 stage-dependent action distributions, evaluates each stochastic policy by
 backward Bellman recursion, and applies the normalized exponential update.
 
-This differs from `backward_calculations`: Bellman optimal planning maximizes
-over actions in one backward pass, whereas NPG approaches a good policy through
-successive stochastic-policy updates.
+`backward_dynamic_programming.py` obtains an optimal deterministic policy in a
+single backward pass. NPG approaches a good stochastic policy through repeated
+updates. Both reuse operators from `MDP/bellman_equations`.

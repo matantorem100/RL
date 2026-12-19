@@ -4,21 +4,21 @@ from pathlib import Path
 
 import yaml
 
-from MDP.backward_calculations.backward_best_policy_calculation import (
-    backward_best_policy_calculation,
+from MDP.bellman_equations.policy_evaluation import (
+    backward_deterministic_policy_evaluation,
 )
-from MDP.backward_calculations.backward_value_function_calculation import (
-    backward_value_function_calculation,
+from MDP.policy_optimization.backward_dynamic_programming import (
+    backward_dynamic_programming,
 )
 
 
 def main() -> None:
-    example_file = Path(__file__).parent / "MDP" / "backward_calculations" / "example.yaml"
+    example_file = Path(__file__).parent / "MDP" / "policy_optimization" / "example.yaml"
     with example_file.open(encoding="utf-8") as file:
         example = yaml.safe_load(file)
 
     print("=== Backward value-function calculation ===")
-    V_pi = backward_value_function_calculation(
+    V_pi = backward_deterministic_policy_evaluation(
         S=example["S"],
         A=example["A"],
         P=example["P"],
@@ -29,7 +29,7 @@ def main() -> None:
     print(f"V_1^pi: {V_pi[0]}\n")
 
     print("=== Backward best-policy calculation ===")
-    V_star, pi_star = backward_best_policy_calculation(
+    V_star, pi_star = backward_dynamic_programming(
         S=example["S"],
         A=example["A"],
         P=example["P"],

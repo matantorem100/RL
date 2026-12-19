@@ -52,3 +52,13 @@ r:
     s_23:
       finish: 4.0
       wait: 6.0
+
+# Deterministic policy used by the Bellman policy-evaluation example.
+pi:
+  - s_01: risky
+  - s_02: continue
+    s_12: continue
+    s_22: continue
+  - s_03: finish
+    s_13: finish
+    s_23: finish

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from MDP.mdp_optimistic_learning.bonus_based_planning import (
+from MDP.optimistic_learning.bonus_based_planning import (
     backward_best_policy_calculation_with_bonus,
 )
 
@@ -32,7 +32,7 @@ def main() -> None:
     example_file = (
         Path(__file__).parent
         / "MDP"
-        / "mdp_optimistic_learning"
+        / "optimistic_learning"
         / "examples"
         / "bonus_example.yaml"
     )

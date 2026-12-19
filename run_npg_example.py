@@ -4,15 +4,17 @@ from pathlib import Path
 
 import yaml
 
-from MDP.mdp_policy_optimization.natural_policy_gradient import (
-    evaluate_stochastic_policy,
+from MDP.bellman_equations.policy_evaluation import (
+    backward_stochastic_policy_evaluation,
+)
+from MDP.policy_optimization.natural_policy_gradient import (
     natural_policy_gradient,
 )
 
 
 def main() -> None:
     example_file = (
-        Path(__file__).parent / "MDP" / "mdp_policy_optimization" / "example.yaml"
+        Path(__file__).parent / "MDP" / "policy_optimization" / "example.yaml"
     )
     with example_file.open(encoding="utf-8") as file:
         example = yaml.safe_load(file)
@@ -26,7 +28,7 @@ def main() -> None:
         T=example["iterations"],
         debug=example["debug"],
     )
-    V, _ = evaluate_stochastic_policy(
+    V, _ = backward_stochastic_policy_evaluation(
         S=example["S"],
         A=example["A"],
         P=example["P"],

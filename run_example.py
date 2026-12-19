@@ -4,16 +4,16 @@ from pathlib import Path
 
 import yaml
 
-from MDP.backward.backward_best_policy_calculation import (
+from MDP.backward_calculations.backward_best_policy_calculation import (
     backward_best_policy_calculation,
 )
-from MDP.backward.backward_value_function_calculation import (
+from MDP.backward_calculations.backward_value_function_calculation import (
     backward_value_function_calculation,
 )
 
 
 def main() -> None:
-    example_file = Path(__file__).parent / "MDP" / "backward" / "example.yaml"
+    example_file = Path(__file__).parent / "MDP" / "backward_calculations" / "example.yaml"
     with example_file.open(encoding="utf-8") as file:
         example = yaml.safe_load(file)
 

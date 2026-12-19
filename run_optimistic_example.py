@@ -1,10 +1,10 @@
-"""Run backward best-policy calculation with confidence ranges."""
+"""Run backward_calculations best-policy calculation with confidence ranges."""
 
 from pathlib import Path
 
 import yaml
 
-from MDP.optimistic_learning.confidence_set_planning import (
+from MDP.mdp_optimistic_learning.confidence_set_planning import (
     backward_best_policy_calculation_with_ranges,
 )
 
@@ -13,7 +13,7 @@ def main() -> None:
     example_file = (
         Path(__file__).parent
         / "MDP"
-        / "optimistic_learning"
+        / "mdp_optimistic_learning"
         / "examples"
         / "confidence_set_example.yaml"
     )

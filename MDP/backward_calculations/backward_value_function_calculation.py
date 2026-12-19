@@ -13,7 +13,7 @@ def backward_value_function_calculation(
 
     Algorithm:
     1. Initialize every terminal value V_{H+1}^pi(s) to zero.
-    2. Work backward from h=H to h=1.
+    2. Work backward_calculations from h=H to h=1.
     3. At each state, use the action prescribed by pi[h][s].
     4. Apply the Bellman evaluation equation
        V_h^pi(s) = r_h(s,a) + sum_{s'} P_h(s'|s,a)V_{h+1}^pi(s').

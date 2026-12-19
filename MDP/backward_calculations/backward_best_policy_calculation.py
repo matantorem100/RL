@@ -12,7 +12,7 @@ def backward_best_policy_calculation(
 
     Algorithm:
     1. Initialize every terminal value V*_{H+1}(s) to zero.
-    2. Work backward from h=H to h=1.
+    2. Work backward_calculations from h=H to h=1.
     3. For every available action, calculate
        Q*_h(s,a) = r_h(s,a) + sum_{s'} P_h(s'|s,a)V*_{h+1}(s').
     4. Store the largest Q value in V*_h(s), and store its action in pi*_h(s).

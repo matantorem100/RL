@@ -1,4 +1,4 @@
-"""Estimate a finite-horizon MDP from shared state-action observations."""
+"""Estimate transitions, rewards, and confidence sets from shared episodes."""
 
 from math import log, sqrt
 

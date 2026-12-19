@@ -4,13 +4,19 @@ from pathlib import Path
 
 import yaml
 
-from MDP.backward.backward_best_policy_calculation import (
+from MDP.optimistic_learning.confidence_set_planning import (
     backward_best_policy_calculation_with_ranges,
 )
 
 
 def main() -> None:
-    example_file = Path(__file__).parent / "MDP" / "backward" / "example.yaml"
+    example_file = (
+        Path(__file__).parent
+        / "MDP"
+        / "optimistic_learning"
+        / "examples"
+        / "confidence_set_example.yaml"
+    )
     with example_file.open(encoding="utf-8") as file:
         example = yaml.safe_load(file)
 

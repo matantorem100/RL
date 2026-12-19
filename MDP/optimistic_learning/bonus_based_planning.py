@@ -1,4 +1,4 @@
-"""Algorithm B: optimistic backward planning with exploration bonuses."""
+"""Algorithm B: optimistic planning with empirical-model bonuses."""
 
 from collections.abc import Callable
 from math import log, sqrt

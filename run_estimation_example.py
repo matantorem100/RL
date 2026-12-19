@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from MDP.transitions_and_reward_estimations.estimate_transitions_and_rewards import (
+from MDP.optimistic_learning.transition_and_reward_estimation import (
     add_episode,
     estimate_transitions_and_rewards,
     initialize_statistics,
@@ -12,7 +12,13 @@ from MDP.transitions_and_reward_estimations.estimate_transitions_and_rewards imp
 
 
 def main() -> None:
-    example_file = Path(__file__).parent / "MDP" / "backward" / "example.yaml"
+    example_file = (
+        Path(__file__).parent
+        / "MDP"
+        / "optimistic_learning"
+        / "examples"
+        / "confidence_set_example.yaml"
+    )
     with example_file.open(encoding="utf-8") as file:
         example = yaml.safe_load(file)
 

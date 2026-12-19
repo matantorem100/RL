@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from MDP.optimistic_planning.bonus_based_backward_planning import (
+from MDP.optimistic_learning.bonus_based_planning import (
     backward_best_policy_calculation_with_bonus,
 )
 
@@ -29,7 +29,13 @@ def run_snapshot(example: dict, risky_visits: int) -> None:
 
 
 def main() -> None:
-    example_file = Path(__file__).parent / "MDP" / "optimistic_planning" / "example.yaml"
+    example_file = (
+        Path(__file__).parent
+        / "MDP"
+        / "optimistic_learning"
+        / "examples"
+        / "bonus_example.yaml"
+    )
     with example_file.open(encoding="utf-8") as file:
         example = yaml.safe_load(file)
 
